@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ระบบบันทึกข้อมูล</title>
+    <style>
+        body { font-family: sans-serif; max-width: 400px; margin: 50px auto; padding: 20px; border: 1px solid #ccc; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        input, textarea, button { width: 100%; padding: 10px; margin: 10px 0; box-sizing: border-box; border-radius: 4px; border: 1px solid #ccc; }
+        button { background-color: #007bff; color: white; border: none; cursor: pointer; font-size: 16px; }
+        button:hover { background-color: #0056b3; }
+    </style>
+</head>
+<body>
+
+    <h2>ฟอร์มส่งข้อมูลลง Google Sheets</h2>
+    <form id="dataForm">
+        <label>ชื่อ-นามสกุล:</label>
+        <input type="text" id="name" required placeholder="กรอกชื่อของคุณ">
+        
+        <label>อีเมล:</label>
+        <input type="email" id="email" required placeholder="example@email.com">
+        
+        <label>ข้อความ:</label>
+        <textarea id="message" rows="4" placeholder="พิมพ์ข้อความที่ต้องการส่ง..."></textarea>
+        
+        <button type="submit">ส่งข้อมูลเข้า Sheets</button>
+    </form>
+
+    <script>
+        // 🔴 นำ URL ของ Web App จาก Google Apps Script ที่คัดลอกไว้มาวางแทนที่ตรงนี้ครับ
+        const WEB_APP_URL = "วาง_URL_เว็บแอป_ของคุณที่นี่";
+
+        document.getElementById('dataForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const data = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                message: document.getElementById('message').value
+            };
+
+            fetch(WEB_APP_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            })
+            .then(() => {
+                alert('ส่งข้อมูลและบันทึกลง Google Sheets สำเร็จแล้ว!');
+                document.getElementById('dataForm').reset();
+            })
+            .catch(error => {
+                alert('เกิดข้อผิดพลาดในการส่งข้อมูล');
+                console.error('Error:', error);
+            });
+        });
+    </script>
+
+</body>
+</html>
